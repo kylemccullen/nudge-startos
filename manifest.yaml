@@ -1,0 +1,77 @@
+id: nudge
+title: "Nudge"
+version: 0.1.0
+release-notes: |
+  Initial release of Nudge on StartOS.
+license: MIT
+wrapper-repo: "https://github.com/kylemccullen/nudge-startos"
+upstream-repo: "https://github.com/kylemccullen/nudge"
+build: ["make"]
+description:
+  short: Schedule-based task management app
+  long: |
+    Nudge is a schedule-based task management app. It provides a web interface for managing recurring tasks and reminders.
+assets:
+  license: LICENSE
+  icon: icon.png
+  instructions: instructions.md
+  docker-images: image.tar
+main:
+  type: docker
+  image: main
+  entrypoint: "docker_entrypoint.sh"
+  args: []
+  mounts:
+    main: /root
+  gpu-acceleration: false
+hardware-requirements:
+  arch:
+    - x86_64
+    - aarch64
+health-checks: {}
+volumes:
+  main:
+    type: data
+interfaces:
+  main:
+    name: User Interface
+    description: The Nudge web interface for managing scheduled tasks and reminders
+    tor-config:
+      port-mapping:
+        80: "8080"
+    lan-config:
+      443:
+        ssl: true
+        internal: 8080
+    ui: true
+    protocols:
+      - tcp
+      - http
+dependencies: {}
+backup:
+  create:
+    type: docker
+    image: compat
+    system: true
+    entrypoint: compat
+    args:
+      - duplicity
+      - create
+      - /mnt/backup
+      - /app/data
+    mounts:
+      BACKUP: "/mnt/backup"
+      main: "/app/data"
+  restore:
+    type: docker
+    image: compat
+    system: true
+    entrypoint: compat
+    args:
+      - duplicity
+      - restore
+      - /mnt/backup
+      - /app/data
+    mounts:
+      BACKUP: "/mnt/backup"
+      main: "/app/data"
