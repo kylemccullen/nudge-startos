@@ -1,8 +1,12 @@
 id: nudge
 title: "Nudge"
-version: 0.1.0
+version: 0.2.0
 release-notes: |
-  Initial release of Nudge on StartOS.
+  - Due dates on tasks
+  - Edit/delete actions moved to a 3-dot context menu
+  - Add task button moved to a floating action button in the bottom-right corner
+  - Consistent color usage across task sections
+  - Fixed: "Set to Today" no longer appears for tasks already in Today
 license: MIT
 wrapper-repo: "https://github.com/kylemccullen/nudge-startos"
 upstream-repo: "https://github.com/kylemccullen/nudge"
